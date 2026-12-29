@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uma carta de Samuel para Julia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #19070d;
+      --bg-wine: #3b0d1b;
+      --paper: #f6ece6;
+      --ink: #2c161d;
+      --accent: #8f1d2c;
+      --accent-soft: #d98a9c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg-wine), var(--bg-dark) 70%);
+      color: #fff;
+      font-family: "Montserrat", sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 24px 14px 60px;
+      overflow-x: hidden;
+    }
+
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -12%;
+      width: 12px;
+      height: 18px;
+      border-radius: 60% 40% 60% 40%;
+      background: linear-gradient(135deg, #b81d34, #590916);
+      opacity: 0.75;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      100% { transform: translateY(115vh) rotate(360deg); }
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 34px;
+      background: rgba(20, 6, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      padding: 28px 20px 36px;
+    }
+
+    .cover {
+      text-align: center;
+      padding: 28px 8px 18px;
+    }
+
+    .cover-sub {
+      font-size: 0.95rem;
+      color: #f3d5dc;
+      margin-bottom: 6px;
+    }
+
+    .cover-name {
+      font-family: "Great Vibes", cursive;
+      font-size: 3.3rem;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 26px;
+    }
+
+    .envelope-btn {
+      position: relative;
+      width: 260px;
+      height: 165px;
+      margin: 0 auto 24px;
+      background: var(--paper);
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-btn:hover { transform: scale(1.02); }
+
+    .envelope-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 49%, rgba(44,22,29,0.08) 50%, transparent 51%),
+                  linear-gradient(225deg, transparent 49%, rgba(44,22,29,0.08) 50%, transparent 51%);
+    }
+
+    .wax-seal {
+      position: relative;
+      z-index: 2;
+      width: 62px;
+      height: 62px;
+      margin: auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #c92a3e, #660c18);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255,255,255,0.25);
+      display: grid;
+      place-items: center;
+      color: #ffe3e8;
+      font-size: 1.35rem;
+    }
+
+    .open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .content { display: none; margin-top: 12px; animation: fadeUp 0.7s ease; }
+    .content.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 26px 22px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+      margin-bottom: 26px;
+    }
+
+    .letter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #6b4c55;
+      margin-bottom: 10px;
+    }
+
+    .mini-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #c92a3e, #660c18);
+    }
+
+    .letter h1 {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.6rem;
+      color: var(--accent);
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+
+    .letter p {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.28rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 18px;
+    }
+
+    .signature span {
+      display: block;
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #6b4c55;
+    }
+
+    .signature strong {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.5rem;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .polaroid {
+      position: relative;
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 8px 14px;
+      border-radius: 4px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.5deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.5deg); }
+    .polaroid:hover { transform: scale(1.03) rotate(0deg); }
+
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 14px;
+      background: rgba(255, 238, 232, 0.65);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.18rem;
+      line-height: 1.15;
+      text-align: center;
+      margin-top: 8px;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      word-break: break-word;
+    }
+
+    .polaroid-caption.emoji-only {
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin-top: 6px;
+    }
+
+    .counter-box {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 20px 14px;
+    }
+
+    .counter-title {
+      font-size: 0.92rem;
+      color: #f3d5dc;
+      margin-bottom: 14px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .counter-card {
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 12px;
+      padding: 12px 6px;
+    }
+
+    .counter-card strong {
+      display: block;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .counter-card span {
+      font-size: 0.72rem;
+      color: #e6b8c4;
+    }
+
+    .reset-btn {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal.open { display: grid; }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      background: #fff;
+      color: var(--ink);
+      padding: 14px 14px 24px;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .modal-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+
+    .modal-caption {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .modal-caption.emoji-only {
+      font-family: "Montserrat", sans-serif;
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals"></div>
+
+  <main class="phone-frame">
+    <section class="cover" id="cover">
+      <p class="cover-sub">Uma carta de Samuel para</p>
+      <h2 class="cover-name">Julia</h2>
+
+      <button class="envelope-btn" id="openEnvelope" aria-label="Abrir carta">
+        <div class="wax-seal">❤</div>
+      </button>
+
+      <button class="open-pill" id="openPill">● Toque no lacre para abrir</button>
+    </section>
+
+    <section class="content" id="content">
+      <article class="letter">
+        <div class="letter-top">
+          <span>29 de dezembro de 2026</span>
+          <span class="mini-seal"></span>
+        </div>
+        <h1>Meu amor,</h1>
+        <p>Existem bilhões de pessoas no mundo, e cada uma delas tem qualidades, defeitos e personalidades diferentes, mas desde aquela noite em novembro em que você demorou um pouco para me responder e disse: "É recíproco", percebi na hora que o meu coração escolheu você. E que escolha maravilhosa!</p>
+        <p>Você é uma mulher incrível, dedicada, amorosa, meiga e que completa meus silêncios, que entende meus olhares e que faz sempre meu coração bater mais forte. Eu sou infinitamente grato por ter você na minha vida.</p>
+        <p>Eu te amo inefavelmente, Julia, e isso nunca vai mudar 💗</p>
+        <p>Feliz 1 mês de namoro pra gente, meu amor 😍💙</p>
+        <div class="signature">
+          <span>Com todo o meu amor,</span>
+          <strong>Samuel</strong>
+        </div>
+      </article>
+
+      <section class="polaroid-grid" id="polaroidGrid"></section>
+
+      <section class="counter-box">
+        <p class="counter-title">Juntos desde 29 de novembro de 2026</p>
+        <div class="counter-grid">
+          <div class="counter-card"><strong id="years">0</strong><span>anos</span></div>
+          <div class="counter-card"><strong id="months">1</strong><span>mês</span></div>
+          <div class="counter-card"><strong id="days">0</strong><span>dias</span></div>
+          <div class="counter-card"><strong id="totalDays">30</strong><span>dias no total</span></div>
+        </div>
+        <button class="reset-btn" id="resetBtn">Fechar e abrir de novo</button>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="close-btn" id="closeModal">✕</button>
+      <img id="modalImg" src="" alt="" />
+      <p class="modal-caption" id="modalCaption"></p>
+    </div>
+  </div>
+
+  <audio id="bgMusic" src="assets/honeybee.mp3" preload="auto" loop></audio>
+
+  <script>
+    const polaroids = [
+      { src: "assets/foto1.jpg", caption: "💗", emojiOnly: true },
+      { src: "assets/foto2.jpg", caption: "Você me faz feliz 💙" },
+      { src: "assets/foto3.jpg", caption: "💕", emojiOnly: true },
+      { src: "assets/foto4.jpg", caption: "Namorado e namorada 😍" },
+      { src: "assets/foto5.jpg", caption: "💓", emojiOnly: true },
+      { src: "assets/foto6.jpg", caption: "Nossa primeira assembléia juntos ❤️" },
+      { src: "assets/foto7.jpg", caption: "💖", emojiOnly: true },
+      { src: "assets/foto8.jpg", caption: "Eu te amo minha princesinha 🥰" }
+    ];
+
+    const grid = document.getElementById("polaroidGrid");
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCaption = document.getElementById("modalCaption");
+    const audio = document.getElementById("bgMusic");
+
+    polaroids.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "polaroid";
+      const emojiClass = item.emojiOnly ? " emoji-only" : "";
+      card.innerHTML = `<img src="${item.src}" alt="${item.caption}" /><p class="polaroid-caption${emojiClass}">${item.caption}</p>`;
+      card.addEventListener("click", () => {
+        modalImg.src = item.src;
+        modalCaption.textContent = item.caption;
+        modalCaption.className = `modal-caption${emojiClass}`;
+        modal.classList.add("open");
+      });
+      grid.appendChild(card);
+    });
+
+    function openGift() {
+      document.getElementById("cover").style.display = "none";
+      document.getElementById("content").classList.add("active");
+      audio.play().catch(() => {});
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("openEnvelope").addEventListener("click", openGift);
+    document.getElementById("openPill").addEventListener("click", openGift);
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      audio.pause();
+      audio.currentTime = 0;
+      document.getElementById("content").classList.remove("active");
+      document.getElementById("cover").style.display = "block";
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    function updateCounter() {
+      const start = new Date(2026, 10, 29, 0, 0, 0);
+      const now = new Date();
+      const diffMs = Math.max(0, now - start);
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      document.getElementById("years").textContent = Math.max(0, years);
+      document.getElementById("months").textContent = Math.max(0, months);
+      document.getElementById("days").textContent = Math.max(0, days);
+      document.getElementById("totalDays").textContent = totalDays;
+    }
+    updateCounter();
+
+    const petalsContainer = document.getElementById("petals");
+    for (let i = 0; i < 18; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.style.left = Math.random() * 100 + "%";
+      petal.style.animationDuration = (6 + Math.random() * 6) + "s";
+      petal.style.animationDelay = (Math.random() * 5) + "s";
+      petalsContainer.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
