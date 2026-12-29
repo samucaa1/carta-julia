@@ -9,19 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #19070d;
-      --bg-wine: #3b0d1b;
-      --paper: #f6ece6;
-      --ink: #2c161d;
-      --accent: #8f1d2c;
-      --accent-soft: #d98a9c;
+      --bg-dark: #061326;
+      --bg-blue: #123463;
+      --paper: #f4f8fc;
+      --ink: #12233b;
+      --accent: #1d5fa7;
+      --accent-soft: #9bc4f0;
+      --daisy-gold: #f5c542;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, var(--bg-wine), var(--bg-dark) 70%);
+      background: radial-gradient(circle at top, var(--bg-blue), var(--bg-dark) 72%);
       color: #fff;
       font-family: "Montserrat", sans-serif;
       display: flex;
@@ -38,14 +39,15 @@
       z-index: 1;
     }
 
-    .petal {
+    .daisy {
       position: absolute;
       top: -12%;
-      width: 12px;
-      height: 18px;
-      border-radius: 60% 40% 60% 40%;
-      background: linear-gradient(135deg, #b81d34, #590916);
-      opacity: 0.75;
+      width: 24px;
+      height: 24px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='%23ffffff' opacity='0.95'><ellipse cx='32' cy='14' rx='7' ry='12'/><ellipse cx='32' cy='50' rx='7' ry='12'/><ellipse cx='14' cy='32' rx='12' ry='7'/><ellipse cx='50' cy='32' rx='12' ry='7'/><ellipse cx='19' cy='19' rx='7' ry='12' transform='rotate(-45 19 19)'/><ellipse cx='45' cy='45' rx='7' ry='12' transform='rotate(-45 45 45)'/><ellipse cx='45' cy='19' rx='7' ry='12' transform='rotate(45 45 19)'/><ellipse cx='19' cy='45' rx='7' ry='12' transform='rotate(45 19 45)'/></g><circle cx='32' cy='32' r='10' fill='%23f5c542'/><circle cx='32' cy='32' r='6' fill='%23e5a922'/></svg>");
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.85;
       animation: fall linear infinite;
     }
 
@@ -60,10 +62,11 @@
       width: 100%;
       max-width: 430px;
       border-radius: 34px;
-      background: rgba(20, 6, 11, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      background: rgba(7, 22, 43, 0.84);
+      border: 1px solid rgba(155, 196, 240, 0.28);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
       padding: 28px 20px 36px;
+      backdrop-filter: blur(6px);
     }
 
     .cover {
@@ -71,18 +74,33 @@
       padding: 28px 8px 18px;
     }
 
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(155, 196, 240, 0.14);
+      border: 1px solid rgba(155, 196, 240, 0.35);
+      color: #dcebfa;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
     .cover-sub {
       font-size: 0.95rem;
-      color: #f3d5dc;
+      color: #cfe3f8;
       margin-bottom: 6px;
     }
 
     .cover-name {
       font-family: "Great Vibes", cursive;
-      font-size: 3.3rem;
+      font-size: 3.4rem;
       color: #fff;
       line-height: 1.05;
       margin-bottom: 26px;
+      text-shadow: 0 4px 18px rgba(155, 196, 240, 0.35);
     }
 
     .envelope-btn {
@@ -105,22 +123,22 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, transparent 49%, rgba(44,22,29,0.08) 50%, transparent 51%),
-                  linear-gradient(225deg, transparent 49%, rgba(44,22,29,0.08) 50%, transparent 51%);
+      background: linear-gradient(135deg, transparent 49%, rgba(29,95,167,0.12) 50%, transparent 51%),
+                  linear-gradient(225deg, transparent 49%, rgba(29,95,167,0.12) 50%, transparent 51%);
     }
 
     .wax-seal {
       position: relative;
       z-index: 2;
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       margin: auto;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #c92a3e, #660c18);
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255,255,255,0.25);
+      background: radial-gradient(circle at 30% 30%, #4b94e6, #14437a);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255,255,255,0.35);
       display: grid;
       place-items: center;
-      color: #ffe3e8;
+      color: #eef6ff;
       font-size: 1.35rem;
     }
 
@@ -130,8 +148,8 @@
       gap: 8px;
       padding: 11px 20px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(155, 196, 240, 0.14);
+      border: 1px solid rgba(155, 196, 240, 0.35);
       color: #fff;
       font-size: 0.88rem;
       cursor: pointer;
@@ -146,12 +164,14 @@
     }
 
     .letter {
+      position: relative;
       background: var(--paper);
       color: var(--ink);
       border-radius: 14px;
       padding: 26px 22px;
       box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
       margin-bottom: 26px;
+      border: 1px solid rgba(29, 95, 167, 0.15);
     }
 
     .letter-top {
@@ -161,20 +181,23 @@
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-size: 1rem;
-      color: #6b4c55;
+      color: #416080;
       margin-bottom: 10px;
     }
 
     .mini-seal {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #c92a3e, #660c18);
+      background: radial-gradient(circle at 30% 30%, #4b94e6, #14437a);
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
     }
 
     .letter h1 {
       font-family: "Great Vibes", cursive;
-      font-size: 2.6rem;
+      font-size: 2.65rem;
       color: var(--accent);
       font-weight: 400;
       margin-bottom: 14px;
@@ -197,12 +220,12 @@
       font-family: "Cormorant Garamond", serif;
       font-style: italic;
       font-size: 1.15rem;
-      color: #6b4c55;
+      color: #416080;
     }
 
     .signature strong {
       font-family: "Great Vibes", cursive;
-      font-size: 2.5rem;
+      font-size: 2.55rem;
       color: var(--accent);
       font-weight: 400;
     }
@@ -237,7 +260,8 @@
       transform: translateX(-50%);
       width: 54px;
       height: 14px;
-      background: rgba(255, 238, 232, 0.65);
+      background: rgba(155, 196, 240, 0.72);
+      border-radius: 2px;
     }
 
     .polaroid img {
@@ -257,6 +281,7 @@
       overflow: visible;
       text-overflow: unset;
       word-break: break-word;
+      color: var(--ink);
     }
 
     .polaroid-caption.emoji-only {
@@ -268,15 +293,15 @@
 
     .counter-box {
       text-align: center;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(155, 196, 240, 0.09);
+      border: 1px solid rgba(155, 196, 240, 0.26);
       border-radius: 18px;
       padding: 20px 14px;
     }
 
     .counter-title {
       font-size: 0.92rem;
-      color: #f3d5dc;
+      color: #dcebfa;
       margin-bottom: 14px;
     }
 
@@ -288,7 +313,8 @@
     }
 
     .counter-card {
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(6, 19, 38, 0.55);
+      border: 1px solid rgba(155, 196, 240, 0.16);
       border-radius: 12px;
       padding: 12px 6px;
     }
@@ -301,23 +327,30 @@
 
     .counter-card span {
       font-size: 0.72rem;
-      color: #e6b8c4;
+      color: var(--accent-soft);
     }
 
-    .reset-btn {
-      background: transparent;
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: rgba(155, 196, 240, 0.1);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 10px 18px;
+      border: 1px solid rgba(155, 196, 240, 0.35);
+      padding: 10px 16px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.86);
+      background: rgba(4, 14, 28, 0.88);
       display: none;
       place-items: center;
       padding: 20px;
@@ -335,6 +368,7 @@
       padding: 14px 14px 24px;
       border-radius: 6px;
       text-align: center;
+      border: 3px solid #dcebfa;
     }
 
     .modal-card img {
@@ -365,7 +399,7 @@
       height: 34px;
       border-radius: 50%;
       border: none;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(18, 52, 99, 0.85);
       color: #fff;
       font-size: 1.1rem;
       cursor: pointer;
@@ -377,21 +411,22 @@
 
   <main class="phone-frame">
     <section class="cover" id="cover">
+      <div class="cover-badge">🌼 1 mês • Azul &amp; Margaridas 💙</div>
       <p class="cover-sub">Uma carta de Samuel para</p>
       <h2 class="cover-name">Julia</h2>
 
       <button class="envelope-btn" id="openEnvelope" aria-label="Abrir carta">
-        <div class="wax-seal">❤</div>
+        <div class="wax-seal">💙</div>
       </button>
 
-      <button class="open-pill" id="openPill">● Toque no lacre para abrir</button>
+      <button class="open-pill" id="openPill">🌼 Toque no lacre para abrir</button>
     </section>
 
     <section class="content" id="content">
       <article class="letter">
         <div class="letter-top">
           <span>29 de dezembro de 2026</span>
-          <span class="mini-seal"></span>
+          <span class="mini-seal">🌼</span>
         </div>
         <h1>Meu amor,</h1>
         <p>Existem bilhões de pessoas no mundo, e cada uma delas tem qualidades, defeitos e personalidades diferentes, mas desde aquela noite em novembro em que você demorou um pouco para me responder e disse: "É recíproco", percebi na hora que o meu coração escolheu você. E que escolha maravilhosa!</p>
@@ -407,14 +442,17 @@
       <section class="polaroid-grid" id="polaroidGrid"></section>
 
       <section class="counter-box">
-        <p class="counter-title">Juntos desde 29 de novembro de 2026</p>
+        <p class="counter-title">🌼 Juntos desde 29 de novembro de 2026 💙</p>
         <div class="counter-grid">
           <div class="counter-card"><strong id="years">0</strong><span>anos</span></div>
           <div class="counter-card"><strong id="months">1</strong><span>mês</span></div>
           <div class="counter-card"><strong id="days">0</strong><span>dias</span></div>
           <div class="counter-card"><strong id="totalDays">30</strong><span>dias no total</span></div>
         </div>
-        <button class="reset-btn" id="resetBtn">Fechar e abrir de novo</button>
+        <div class="actions">
+          <button class="action-btn" id="musicBtn">⏸ Pausar música</button>
+          <button class="action-btn" id="resetBtn">Fechar e abrir de novo</button>
+        </div>
       </section>
     </section>
   </main>
@@ -446,6 +484,7 @@
     const modalImg = document.getElementById("modalImg");
     const modalCaption = document.getElementById("modalCaption");
     const audio = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
 
     polaroids.forEach((item) => {
       const card = document.createElement("div");
@@ -464,16 +503,31 @@
     function openGift() {
       document.getElementById("cover").style.display = "none";
       document.getElementById("content").classList.add("active");
-      audio.play().catch(() => {});
+      audio.play().then(() => {
+        musicBtn.textContent = "⏸ Pausar música";
+      }).catch(() => {
+        musicBtn.textContent = "▶ Tocar música";
+      });
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     document.getElementById("openEnvelope").addEventListener("click", openGift);
     document.getElementById("openPill").addEventListener("click", openGift);
 
+    musicBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        musicBtn.textContent = "⏸ Pausar música";
+      } else {
+        audio.pause();
+        musicBtn.textContent = "▶ Tocar música";
+      }
+    });
+
     document.getElementById("resetBtn").addEventListener("click", () => {
       audio.pause();
       audio.currentTime = 0;
+      musicBtn.textContent = "⏸ Pausar música";
       document.getElementById("content").classList.remove("active");
       document.getElementById("cover").style.display = "block";
     });
@@ -509,13 +563,16 @@
     updateCounter();
 
     const petalsContainer = document.getElementById("petals");
-    for (let i = 0; i < 18; i++) {
-      const petal = document.createElement("span");
-      petal.className = "petal";
-      petal.style.left = Math.random() * 100 + "%";
-      petal.style.animationDuration = (6 + Math.random() * 6) + "s";
-      petal.style.animationDelay = (Math.random() * 5) + "s";
-      petalsContainer.appendChild(petal);
+    for (let i = 0; i < 16; i++) {
+      const daisy = document.createElement("span");
+      daisy.className = "daisy";
+      const size = 16 + Math.random() * 14;
+      daisy.style.width = size + "px";
+      daisy.style.height = size + "px";
+      daisy.style.left = Math.random() * 100 + "%";
+      daisy.style.animationDuration = (7 + Math.random() * 7) + "s";
+      daisy.style.animationDelay = (Math.random() * 5) + "s";
+      petalsContainer.appendChild(daisy);
     }
   </script>
 </body>
