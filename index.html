@@ -302,12 +302,18 @@
     .counter-title {
       font-size: 0.92rem;
       color: #dcebfa;
+      margin-bottom: 6px;
+    }
+
+    .counter-clock {
+      font-size: 0.78rem;
+      color: var(--accent-soft);
       margin-bottom: 14px;
     }
 
     .counter-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 18px;
     }
@@ -317,6 +323,10 @@
       border: 1px solid rgba(155, 196, 240, 0.16);
       border-radius: 12px;
       padding: 12px 6px;
+    }
+
+    .counter-card.wide {
+      grid-column: span 2;
     }
 
     .counter-card strong {
@@ -443,11 +453,13 @@
 
       <section class="counter-box">
         <p class="counter-title">🌼 Juntos desde 29 de novembro de 2026 💙</p>
+        <p class="counter-clock" id="syncClock">Atualizado agora</p>
         <div class="counter-grid">
           <div class="counter-card"><strong id="years">0</strong><span>anos</span></div>
           <div class="counter-card"><strong id="months">1</strong><span>mês</span></div>
           <div class="counter-card"><strong id="days">0</strong><span>dias</span></div>
-          <div class="counter-card"><strong id="totalDays">30</strong><span>dias no total</span></div>
+          <div class="counter-card"><strong id="hours">0</strong><span>horas</span></div>
+          <div class="counter-card wide"><strong id="totalDays">30</strong><span>dias no total</span></div>
         </div>
         <div class="actions">
           <button class="action-btn" id="musicBtn">⏸ Pausar música</button>
@@ -503,6 +515,7 @@
     function openGift() {
       document.getElementById("cover").style.display = "none";
       document.getElementById("content").classList.add("active");
+      updateCounter();
       audio.play().then(() => {
         musicBtn.textContent = "⏸ Pausar música";
       }).catch(() => {
@@ -544,7 +557,12 @@
       let years = now.getFullYear() - start.getFullYear();
       let months = now.getMonth() - start.getMonth();
       let days = now.getDate() - start.getDate();
+      let hours = now.getHours() - start.getHours();
 
+      if (hours < 0) {
+        days -= 1;
+        hours += 24;
+      }
       if (days < 0) {
         months -= 1;
         const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
@@ -558,9 +576,25 @@
       document.getElementById("years").textContent = Math.max(0, years);
       document.getElementById("months").textContent = Math.max(0, months);
       document.getElementById("days").textContent = Math.max(0, days);
+      document.getElementById("hours").textContent = Math.max(0, hours);
       document.getElementById("totalDays").textContent = totalDays;
+
+      const horaFormatada = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("syncClock").textContent = `Sincronizado às ${horaFormatada} • vira a cada hora`;
     }
-    updateCounter();
+
+    function scheduleHourlySync() {
+      updateCounter();
+      const now = new Date();
+      const nextHour = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() + 1, 0, 0, 0);
+      const msUntilNextHour = Math.max(1000, nextHour - now);
+
+      setTimeout(() => {
+        updateCounter();
+        setInterval(updateCounter, 60 * 60 * 1000);
+      }, msUntilNextHour);
+    }
+    scheduleHourlySync();
 
     const petalsContainer = document.getElementById("petals");
     for (let i = 0; i < 16; i++) {
